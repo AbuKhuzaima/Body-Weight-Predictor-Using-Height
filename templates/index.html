@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weight Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap.min.css') }}">
+</head>
+<body>
+    <div class="container mt-5">
+        <h1>Weight Prediction</h1>
+        <form method="post" action="/predict" class="mt-4">
+            <div class="mb-3">
+                <label for="height" class="form-label">Enter Height (in Inches):</label>
+                <input type="text" class="form-control" id="height" name="height" placeholder="Enter height" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Predict</button>
+        </form>
+        {% if weight %}
+        <div class="mt-4">
+            <h4>Predicted Weight:</h4>
+            <p>{{ weight }} Pounds</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
